@@ -1,0 +1,397 @@
+/* ===== GLOBAL ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #000;
+  color: #fff;
+  scroll-behavior: smooth;
+}
+
+h2, h3 {
+  font-family: 'Permanent Marker', cursive;
+  color: #5BA8D4;
+  margin-bottom: 15px;
+}
+
+a { text-decoration: none; color: #fff; }
+
+/* ===== SECTIONS SCROLL OFFSET (fixes navbar overlap) ===== */
+#hero, #program, #coaches, #schedule,
+#schedule-14u, #schedule-15u, #schedule-16u, #contact {
+  scroll-margin-top: 100px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 80px;
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  z-index: 1000;
+  border-bottom: 2px solid #5BA8D4;
+}
+
+.logo img { height: 55px; }
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links > li {
+  position: relative;
+}
+
+.nav-links a {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.nav-links a:hover { color: #5BA8D4; }
+
+.register-btn {
+  background-color: #5BA8D4;
+  color: #000 !important;
+  padding: 8px 15px;
+  border-radius: 5px;
+}
+
+/* ===== DROPDOWNS (hover only) ===== */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #111;
+  min-width: 180px;
+  border: 1px solid #5BA8D4;
+  z-index: 1001;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 12px 15px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+}
+
+.dropdown-content a:hover {
+  background-color: #5BA8D4;
+  color: #000;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  height: 100vh;
+  background-image: url('images/background.png');
+  background-size: -50%;          /* zoomed in more */
+  background-position: center -30%; /* negative value pulls image UP */
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 150px;
+}
+
+.hero-content {
+  margin-bottom: 80px;
+  text-align: center;
+}
+
+.tagline {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 32px;
+  color: #fff;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+}
+
+.big-letter {
+  font-size: 1.6em;
+  color: #5BA8D4;
+}
+
+/* ===== HERO LOGO (easy scaling) ===== */
+.hero-logo-wrap{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px; /* space between logo and tagline */
+}
+
+.hero-logo{
+  /* ===== SIMPLE SCALING SETTINGS ===== */
+  width: 40%;            /* 🟦 “stretch” (horizontal size). Increase to stretch wider */
+  max-width: 1200px;     /* keeps it from getting too big */
+  height: auto;         /* keeps aspect ratio */
+
+  /* 🟥 “height scale” (vertical squish/stretch without changing width) */
+  transform: scaleY(1.0); /* start smaller vertically; increase later (0.8, 0.9, 1.0) */
+  transform-origin: center top;
+}
+
+/* Big marked letters (G R I T) */
+.tagline .big-letter{
+  font-size: 4.5rem;   /* 🔧 adjust BIG LETTER size */
+  line-height: 1;
+}
+
+/* The rest of the tagline text */
+.tagline{
+  font-size: 3.8rem; /* 🔧 adjust OTHER text size (name stays .tagline) */
+  line-height: 1.1;
+}
+
+/* ===== MISSION / EVENT BOXES ===== */
+.mission-event-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 50px 30px;
+  justify-content: center;
+}
+
+.info-box {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+  border: 2px solid #5BA8D4;
+  border-radius: 10px;
+  padding: 25px;
+  background-color: #0d0d0d;
+}
+
+.flyer-img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* Center the box horizontally */
+.info-box.event-box{
+  margin: 0 auto;        /* centers block elements */
+  text-align: center;   /* centers text inside */
+}
+
+/* optional: ensure the image doesn’t stick left */
+.info-box.event-box .flyer-img{
+  margin: 0 auto;
+  display: block;       /* makes margin auto work */
+}
+
+.info-box.event-box h1,
+.info-box.event-box h2 {
+  font-size: 2.2rem;  /* 🔧 keep same value */
+  line-height: 1.2;
+  text-align: center; /* optional */
+}
+
+/* ===== OUR PROGRAM ===== */
+.program-section {
+  padding: 60px 30px;
+  text-align: center;
+}
+
+/* Only the Our Program section text */
+#program {
+  font-size: 18px; /* base text bigger */
+}
+
+#program h2 {
+  font-size: 2.2rem; /* if you have the h2 "Our Program" */
+}
+
+#program p {
+  font-size: 1.15rem; /* paragraph text bigger */
+  line-height: 2.0;
+}
+
+/* ===== MEET THE COACHES ===== */
+.coaches-section {
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.coach-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.coach4-photo {
+  object-position: center top;
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px; /* square, not circle */
+  border: 3px solid #5BA8D4;
+  margin-bottom: 15px;
+}
+
+.coach-info h3 {
+  margin-bottom: 8px;
+}
+
+
+
+/* ===== COACH PHOTOS ===== */
+.coach-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.coach-photo {
+  width: 100%;
+  max-width: 300px;
+  height: 300px;
+  object-fit: cover;
+  object-position: center 15%;
+  border: 3px solid #5BA8D4;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.coach-info h3 {
+  font-family: 'Permanent Marker', cursive;
+  color: #5BA8D4;
+  margin-bottom: 10px;
+}
+
+.coach-info p {
+  max-width: 500px;
+  color: #fff;
+  line-height: 1.5;
+}
+
+/* Special positioning for Coach 4's photo */
+.coach4-photo {
+  object-position: center 10%;
+}
+
+/* 📦 Wrapper to contain the zoom */
+.coach-photo-wrapper {
+  width: 100%;
+  max-width: 300px;
+  height: 300px;
+  overflow: hidden;
+  border: 3px solid #5BA8D4;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* 🧑‍🏫 Coach 2 specific zoom + lift */
+.coach-photo-wrapper .coach2-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(2.3);          /* 🔍 zoom amount — tweak as needed */
+  object-position: center 38%;    /* 🔼 lift amount — lower % = higher lift */
+  border: none;
+  margin-bottom: 0;
+}
+
+/* Zoom ONLY Coach 3 image, keep framing the same */
+.coach-photo.coach3-zoom{
+  /* keep the same sizing your other coach photos use */
+  width: 220px;     /* ✅ change to match your existing photo size if different */
+  height: 220px;    /* ✅ change to match your existing photo size if different */
+  object-fit: cover;
+
+  /* keep it centered like others */
+  object-position: center;
+
+  /* zoom effect without changing the layout box */
+  transform: scale(.8);
+  transform-origin: center center;
+  display: block;
+}
+
+/* ===== SCHEDULE ===== */
+.schedule-section {
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.schedule-sub {
+  margin-bottom: 40px;
+  padding: 20px;
+  border: 1px solid #5BA8D4;
+  border-radius: 8px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== CONTACT ===== */
+.contact-section {
+  padding: 60px 30px;
+  text-align: center;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #000;
+  border-top: 2px solid #5BA8D4;
+  font-size: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .mission-event-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero {
+    padding-top: 100px;
+  }
+
+  .tagline {
+    font-size: 24px;
+  }
+}
+
+.highlight-blue {
+  color: #5BA8D4; /* 🔵 match this to your exact sky-blue hex */
+}
+
+/* Same header font size for these sections */
+#program h1,  #program h2,
+#coaches h1,  #coaches h2,
+#schedule h1, #schedule h2,
+#contact h1, #contact h2 {
+
+  font-size: 2.7rem;   /* 🔧 change once */
+  line-height: 1.2;
+  text-align: center;  /* optional */
+}
