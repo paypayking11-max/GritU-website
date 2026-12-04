@@ -91,14 +91,13 @@ a { text-decoration: none; color: #fff; }
   display: block;
 }
 
-
 /* ===== HERO ===== */
 .hero {
   position: relative;
   height: 100vh;
-  background-image: url('images/background.png');
-  background-size: -50%;          /* zoomed in more */
-  background-position: center -30%; /* negative value pulls image UP */
+  background: none;
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
   display: flex;
   align-items: flex-end;
@@ -128,29 +127,24 @@ a { text-decoration: none; color: #fff; }
   width: 100%;
   display: flex;
   justify-content: center;
-  margin-bottom: 18px; /* space between logo and tagline */
+  margin-bottom: 18px;
 }
 
 .hero-logo{
-  /* ===== SIMPLE SCALING SETTINGS ===== */
-  width: 40%;            /* 🟦 “stretch” (horizontal size). Increase to stretch wider */
-  max-width: 1200px;     /* keeps it from getting too big */
-  height: auto;         /* keeps aspect ratio */
-
-  /* 🟥 “height scale” (vertical squish/stretch without changing width) */
-  transform: scaleY(1.0); /* start smaller vertically; increase later (0.8, 0.9, 1.0) */
+  width: 40%;
+  max-width: 1200px;
+  height: auto;
+  transform: scaleY(1.0);
   transform-origin: center top;
 }
 
-/* Big marked letters (G R I T) */
 .tagline .big-letter{
-  font-size: 4.5rem;   /* 🔧 adjust BIG LETTER size */
+  font-size: 4.5rem;
   line-height: 1;
 }
 
-/* The rest of the tagline text */
 .tagline{
-  font-size: 3.8rem; /* 🔧 adjust OTHER text size (name stays .tagline) */
+  font-size: 3.8rem;
   line-height: 1.1;
 }
 
@@ -179,23 +173,21 @@ a { text-decoration: none; color: #fff; }
   margin-bottom: 15px;
 }
 
-/* Center the box horizontally */
 .info-box.event-box{
-  margin: 0 auto;        /* centers block elements */
-  text-align: center;   /* centers text inside */
+  margin: 0 auto;
+  text-align: center;
 }
 
-/* optional: ensure the image doesn’t stick left */
 .info-box.event-box .flyer-img{
   margin: 0 auto;
-  display: block;       /* makes margin auto work */
+  display: block;
 }
 
 .info-box.event-box h1,
 .info-box.event-box h2 {
-  font-size: 2.2rem;  /* 🔧 keep same value */
+  font-size: 2.2rem;
   line-height: 1.2;
-  text-align: center; /* optional */
+  text-align: center;
 }
 
 /* ===== OUR PROGRAM ===== */
@@ -204,17 +196,16 @@ a { text-decoration: none; color: #fff; }
   text-align: center;
 }
 
-/* Only the Our Program section text */
 #program {
-  font-size: 18px; /* base text bigger */
+  font-size: 18px;
 }
 
 #program h2 {
-  font-size: 2.2rem; /* if you have the h2 "Our Program" */
+  font-size: 2.2rem;
 }
 
 #program p {
-  font-size: 1.15rem; /* paragraph text bigger */
+  font-size: 1.15rem;
   line-height: 2.0;
 }
 
@@ -236,7 +227,7 @@ a { text-decoration: none; color: #fff; }
   width: 220px;
   height: 220px;
   object-fit: cover;
-  border-radius: 8px; /* square, not circle */
+  border-radius: 8px;
   border: 3px solid #5BA8D4;
   margin-bottom: 15px;
 }
@@ -245,9 +236,6 @@ a { text-decoration: none; color: #fff; }
   margin-bottom: 8px;
 }
 
-
-
-/* ===== COACH PHOTOS ===== */
 .coach-card {
   display: flex;
   flex-direction: column;
@@ -279,12 +267,10 @@ a { text-decoration: none; color: #fff; }
   line-height: 1.5;
 }
 
-/* Special positioning for Coach 4's photo */
 .coach4-photo {
   object-position: center 10%;
 }
 
-/* 📦 Wrapper to contain the zoom */
 .coach-photo-wrapper {
   width: 100%;
   max-width: 300px;
@@ -295,28 +281,21 @@ a { text-decoration: none; color: #fff; }
   margin-bottom: 15px;
 }
 
-/* 🧑‍🏫 Coach 2 specific zoom + lift */
 .coach-photo-wrapper .coach2-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(2.3);          /* 🔍 zoom amount — tweak as needed */
-  object-position: center 38%;    /* 🔼 lift amount — lower % = higher lift */
+  transform: scale(2.3);
+  object-position: center 38%;
   border: none;
   margin-bottom: 0;
 }
 
-/* Zoom ONLY Coach 3 image, keep framing the same */
 .coach-photo.coach3-zoom{
-  /* keep the same sizing your other coach photos use */
-  width: 220px;     /* ✅ change to match your existing photo size if different */
-  height: 220px;    /* ✅ change to match your existing photo size if different */
+  width: 220px;
+  height: 220px;
   object-fit: cover;
-
-  /* keep it centered like others */
   object-position: center;
-
-  /* zoom effect without changing the layout box */
   transform: scale(.8);
   transform-origin: center center;
   display: block;
@@ -382,16 +361,14 @@ a { text-decoration: none; color: #fff; }
 }
 
 .highlight-blue {
-  color: #5BA8D4; /* 🔵 match this to your exact sky-blue hex */
+  color: #5BA8D4;
 }
 
-/* Same header font size for these sections */
-#program h1,  #program h2,
-#coaches h1,  #coaches h2,
+#program h1, #program h2,
+#coaches h1, #coaches h2,
 #schedule h1, #schedule h2,
 #contact h1, #contact h2 {
-
-  font-size: 2.7rem;   /* 🔧 change once */
+  font-size: 2.7rem;
   line-height: 1.2;
-  text-align: center;  /* optional */
+  text-align: center;
 }
